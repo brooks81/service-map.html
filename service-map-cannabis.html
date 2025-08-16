@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Service Area Map</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    // Initialize the map centered on Toronto
+    var map = L.map('map').setView([43.7, -79.42], 10);
+
+    // Dark green themed tiles
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 20
+    }).addTo(map);
+
+    // Custom cannabis leaf marker icon
+    var weedIcon = L.icon({
+      iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Cannabis_leaf_icon.png',
+      iconSize: [38, 38],
+      iconAnchor: [19, 38],
+      popupAnchor: [0, -38]
+    });
+
+    // Service area locations
+    var locations = [
+      ["Toronto", 43.7, -79.42],
+      ["North York", 43.77, -79.41],
+      ["Scarborough", 43.77, -79.25],
+      ["Etobicoke", 43.65, -79.55],
+      ["Mississauga", 43.59, -79.64],
+      ["Brampton", 43.72, -79.76],
+      ["Vaughan", 43.84, -79.51],
+      ["Markham", 43.86, -79.34]
+    ];
+
+    // Add weed leaf markers
+    locations.forEach(function(loc) {
+      L.marker([loc[1], loc[2]], {icon: weedIcon})
+        .addTo(map)
+        .bindPopup("<b>" + loc[0] + "</b>");
+    });
+  </script>
+</body>
+</html>
